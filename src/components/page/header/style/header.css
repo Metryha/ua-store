@@ -1,82 +1,104 @@
 /* =========================================
-   HEADER
+   HEADER — TRANSPARENT LIQUID GLASS
 ========================================= */
 
 .header {
   position: sticky;
-  top: 14px;
+  top: 16px;
   z-index: 100;
 
   width: min(94%, 1450px);
   min-height: 76px;
-
-  margin: 14px auto 0;
-  padding: 10px 25px;
+  margin: 16px auto 0;
+  padding: 10px 26px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  /* Максимально прозрачное стекло */
+  background: rgba(255, 255, 255, 0.24);
 
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 22px;
+  backdrop-filter: blur(40px) saturate(190%);
+  -webkit-backdrop-filter: blur(40px) saturate(190%);
+
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 24px;
 
   box-shadow:
-    0 8px 30px rgba(0, 0, 0, 0.045),
-    0 2px 8px rgba(0, 0, 0, 0.025),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 8px 32px rgba(31, 38, 48, 0.055),
+    0 2px 8px rgba(31, 38, 48, 0.025),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.18);
 
-  transition:
-    box-shadow 0.3s ease,
-    background 0.3s ease;
+  isolation: isolate;
 }
 
-.header:hover {
-  box-shadow:
-    0 12px 38px rgba(0, 0, 0, 0.065),
-    0 3px 10px rgba(0, 0, 0, 0.025),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+/* Световое отражение на стекле */
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.06) 35%,
+    transparent 60%,
+    rgba(255, 255, 255, 0.2)
+  );
+}
+
+/* Дополнительный блик по верхней кромке */
+
+.header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 84%;
+  height: 1px;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
 }
 
 /* =========================================
-   MAIN CONTAINER
+   HEADER LAYOUT
 ========================================= */
 
 .header-main {
-  display: flex;
-  align-items: center;
-  gap: 65px;
+  display: contents;
 }
 
 /* =========================================
-   LOGO
+   LOGO — LEFT
 ========================================= */
 
 .logo-contanier {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 
-  color: #242424;
+  color: #202024;
   text-decoration: none;
-
-  font-family:
-    "SF Pro Display",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.55px;
-
   white-space: nowrap;
 
-  transition: opacity 0.25s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+
+  transition: opacity 0.2s ease;
 }
 
 .logo-contanier:hover {
@@ -84,21 +106,43 @@
 }
 
 .logo-contanier .icons-logo {
-  width: 55px;
+  display: block;
+  width: 50px;
   height: auto;
   flex-shrink: 0;
 }
 
 /* =========================================
-   NAVIGATION
+   NAVIGATION — CENTER
 ========================================= */
+
+.menu-contanier {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
 
 .menu-contanier ul {
   display: flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
+  gap: 5px;
+
+  margin: 0;
+  padding: 5px;
 
   list-style: none;
+
+  /* Собственная стеклянная навигация */
+  background: rgba(255, 255, 255, 0.17);
+
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 16px;
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    0 2px 8px rgba(30, 35, 45, 0.025);
 }
 
 .menu-contanier li {
@@ -108,137 +152,137 @@
 .menu-contanier a {
   display: flex;
   align-items: center;
+  justify-content: center;
 
-  padding: 10px 17px;
+  padding: 9px 17px;
+  border-radius: 11px;
 
-  color: #68686e;
+  color: rgba(32, 32, 36, 0.68);
   text-decoration: none;
 
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 550;
   letter-spacing: -0.2px;
 
-  border-radius: 12px;
-
   transition:
-    color 0.25s ease,
-    background 0.25s ease;
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .menu-contanier a:hover {
-  color: #1d1d1f;
-  background: rgba(0, 0, 0, 0.045);
+  color: #17171b;
+
+  background: rgba(255, 255, 255, 0.42);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    0 2px 7px rgba(30, 35, 45, 0.04);
 }
 
 /* =========================================
-   AUTH BUTTON
+   AUTH — RIGHT
 ========================================= */
 
 .button-contanier {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
-.button-contanier button {
-  position: relative;
-  overflow: hidden;
+.button-contanier a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-  min-height: 44px;
-  padding: 0 23px;
+  min-height: 42px;
+  padding: 0 16px;
 
-  color: #fff;
+  color: #252529;
+  text-decoration: none;
 
-  background: linear-gradient(180deg, #343438 0%, #171719 100%);
-
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 14px;
-
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   letter-spacing: -0.2px;
 
+  background: rgba(255, 255, 255, 0.22);
+
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 13px;
+
   box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    0 2px 8px rgba(30, 35, 45, 0.035);
 
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
 }
 
-.button-contanier button:hover {
-  transform: translateY(-2px);
-
-  background: linear-gradient(180deg, #48484c 0%, #222225 100%);
+.button-contanier a:hover {
+  color: #111114;
+  background: rgba(255, 255, 255, 0.48);
 
   box-shadow:
-    0 7px 18px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.button-contanier button:active {
-  transform: scale(0.97);
-
-  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.12);
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 3px 12px rgba(30, 35, 45, 0.055);
 }
 
 /* =========================================
-   RESPONSIVE: TABLET
+   RESPONSIVE
 ========================================= */
 
 @media (max-width: 850px) {
   .header {
     width: 96%;
-    padding: 12px 17px;
+    padding: 10px 17px;
   }
 
-  .header-main {
-    gap: 20px;
-  }
-
-  .menu-contanier ul {
-    gap: 2px;
+  .logo-contanier .icons-logo {
+    width: 44px;
   }
 
   .menu-contanier a {
-    padding: 9px 10px;
-    font-size: 13px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .button-contanier a {
+    padding: 0 11px;
+    font-size: 12px;
   }
 }
-
-/* =========================================
-   RESPONSIVE: MOBILE
-========================================= */
 
 @media (max-width: 600px) {
   .header {
     position: relative;
     top: 0;
 
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
 
     padding: 15px;
     border-radius: 20px;
   }
 
   .header-main {
+    display: flex;
     width: 100%;
     flex-direction: column;
     gap: 12px;
   }
 
-  .logo-contanier {
-    font-size: 16px;
-  }
-
   .logo-contanier .icons-logo {
-    width: 48px;
+    width: 46px;
   }
 
   .menu-contanier {
+    position: static;
+    transform: none;
     width: 100%;
   }
 
@@ -249,9 +293,18 @@
 
   .button-contanier {
     width: 100%;
+    justify-content: center;
   }
 
-  .button-contanier button {
+  .button-contanier a {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header *,
+  .header *::before,
+  .header *::after {
+    transition: none !important;
   }
 }

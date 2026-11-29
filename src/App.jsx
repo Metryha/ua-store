@@ -5,6 +5,7 @@ import Register from "./components/page/auth/register/register"
 import Cart from "./components/page/cart/cart"
 import Catalog from "./components/page/catalog/catalog"
 import Header from "./components/page/header/header"
+import Main from "./components/page/main/main"
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/catalog" element={<Catalog />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/" element={<Main />} />
       </Routes>
     </BrowserRouter>
   )

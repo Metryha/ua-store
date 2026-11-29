@@ -49,12 +49,24 @@ export default function Catalog() {
     if (!user.isLogged) {
       return alert("Сначала войдите в аккаунт")
     }
-    setCart((prev) => [
-      ...prev,
-      {
-        id: id,
-      },
-    ])
+    setCart((prev) => {
+      const product = prev.find((item) => item.id === id)
+      if (product) {
+        return prev.map((item) => {
+          if (item.id === id) {
+            return {
+              ...item,
+              qnt: item.qnt + 1,
+            }
+          } else {
+            return {
+              ...item,
+            }
+          }
+        })
+      }
+      return [...prev, { id, qnt: 1 }]
+    })
     alert("Товар успешно был добавлен в корзину")
   }
   return (
@@ -82,14 +94,14 @@ export default function Catalog() {
         />
 
         {search && (
-          <buttonё
+          <button
             type="button"
             className="search-clear"
             onClick={() => setSearch("")}
             aria-label="Очистить поиск"
           >
             ×
-          </buttonё>
+          </button>
         )}
         <button onClick={() => setisModal((prev) => !prev)}>Фильтры</button>
       </div>

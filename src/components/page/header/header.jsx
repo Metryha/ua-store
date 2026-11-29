@@ -149,7 +149,7 @@ export default function Header() {
         <nav className="menu-contanier">
           <ul>
             <li>
-              <Link to="/about">О магазине</Link>
+              <Link to="/">О магазине</Link>
             </li>
             <li>
               <Link to="/catalog">Каталог</Link>
@@ -163,11 +163,7 @@ export default function Header() {
 
       <div className="button-contanier">
         <Link to="/login">
-          <button>
-            {user?.isLogged
-              ? `Добро пожаловать, ${user.name}`
-              : "Авторизоваться"}
-          </button>
+          {user?.isLogged ? `Добро пожаловать, ${user.name}` : "Авторизоваться"}
         </Link>
       </div>
     </header>

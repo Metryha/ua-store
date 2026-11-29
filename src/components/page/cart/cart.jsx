@@ -59,33 +59,41 @@ export default function Cart() {
             </div>
 
             <div className="cart-list">
-              {CartProducts.map((item) => (
-                <article className="cart-item" key={item.id}>
-                  <div className="cart-item-image">
-                    <img src={item.image} alt={item.name} />
-                  </div>
+              {CartProducts.map((item) => {
+                const cartItem = IdCart.find(
+                  (cartItem) => cartItem.id === item.id,
+                )
 
-                  <div className="cart-item-info">
-                    <span className="cart-item-category">{item.category}</span>
+                return (
+                  <article className="cart-item" key={item.id}>
+                    <div className="cart-item-image">
+                      <img src={item.image} alt={item.name} />
+                    </div>
 
-                    <h2>{item.name}</h2>
-                  </div>
+                    <div className="cart-item-info">
+                      <span className="cart-item-category">
+                        {item.category}
+                      </span>
+                      <span>Количество: {cartItem?.qnt ?? 1}</span>
+                      <h2>{item.name}</h2>
+                    </div>
 
-                  <div className="cart-item-actions">
-                    <span className="cart-item-price">
-                      {item.price.toLocaleString("ru-RU")} ₽
-                    </span>
+                    <div className="cart-item-actions">
+                      <span className="cart-item-price">
+                        {item.price.toLocaleString("ru-RU")} ₽
+                      </span>
 
-                    <button
-                      onClick={() => deleteCart(item.id)}
-                      className="cart-remove"
-                      type="button"
-                    >
-                      Удалить
-                    </button>
-                  </div>
-                </article>
-              ))}
+                      <button
+                        onClick={() => deleteCart(item.id)}
+                        className="cart-remove"
+                        type="button"
+                      >
+                        Удалить
+                      </button>
+                    </div>
+                  </article>
+                )
+              })}
             </div>
           </div>
 
@@ -102,10 +110,12 @@ export default function Cart() {
             <div className="summary-total">
               <span>Итого</span>
               <strong>
-                {CartProducts.reduce(
-                  (acc, sum) => acc + sum.price,
-                  0,
-                ).toLocaleString("ru-RU")}{" "}
+                {CartProducts.reduce((acc, item) => {
+                  const cartItem = IdCart.find(
+                    (cartItem) => cartItem.id === item.id,
+                  )
+                  return acc + item.price * (cartItem?.qnt ?? 1)
+                }, 0).toLocaleString("ru-RU")}{" "}
                 ₽
               </strong>
             </div>
