@@ -1,0 +1,297 @@
+.account-page {
+  min-height: calc(100vh - 100px);
+  padding: 70px 24px 100px;
+  background: #f7f8fa;
+  color: #202124;
+}
+
+.account-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.account-heading {
+  margin-bottom: 32px;
+}
+
+.account-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #858b95;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.account-heading h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -1.2px;
+}
+
+.account-heading p {
+  margin: 10px 0 0;
+  color: #858b95;
+  font-size: 14px;
+}
+
+/* Main cards */
+
+.account-card {
+  padding: 28px;
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e9ebef;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(30, 40, 55, 0.025);
+}
+
+/* User information */
+
+.account-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.account-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  color: #fff;
+  background: #30343b;
+  border-radius: 17px;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.account-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-user-info h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.account-user-info span {
+  display: block;
+  margin-top: 5px;
+  color: #9298a2;
+  font-size: 13px;
+}
+
+.account-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  color: #438565;
+  background: #edf7f1;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-status-dot {
+  width: 7px;
+  height: 7px;
+  background: #55a879;
+  border-radius: 50%;
+}
+
+.account-divider {
+  height: 1px;
+  margin: 25px 0;
+  background: #eff0f2;
+}
+
+.account-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.account-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.account-label {
+  color: #9298a2;
+  font-size: 12px;
+}
+
+.account-value {
+  overflow-wrap: anywhere;
+  color: #30343b;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+/* Edit email */
+
+.account-card-heading {
+  margin-bottom: 23px;
+}
+
+.account-card-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.account-card-heading p {
+  margin: 7px 0 0;
+  color: #9298a2;
+  font-size: 13px;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.account-form label {
+  margin-bottom: 9px;
+  color: #555b65;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.account-form input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  color: #292d34;
+  background: #fafbfc;
+  border: 1px solid #e6e8ec;
+  border-radius: 11px;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.account-form input::placeholder {
+  color: #a7acb5;
+}
+
+.account-form input:focus {
+  background: #fff;
+  border-color: #aeb5c0;
+}
+
+.account-primary-button {
+  height: 44px;
+  padding: 0 19px;
+  margin-top: 17px;
+  color: #fff;
+  background: #30343b;
+  border: none;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.account-primary-button:hover {
+  background: #454b54;
+}
+
+/* Delete account */
+
+.account-danger-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  background: #fff;
+  border: 1px solid #f0e5e5;
+  border-radius: 20px;
+}
+
+.account-danger-card h2 {
+  margin: 0;
+  color: #34373d;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.account-danger-card p {
+  margin: 7px 0 0;
+  color: #9298a2;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.account-delete-button {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 15px;
+  color: #c45151;
+  background: #fff7f7;
+  border: 1px solid #f3dddd;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.account-delete-button:hover {
+  background: #ffeded;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .account-page {
+    padding: 42px 16px 70px;
+  }
+
+  .account-heading h1 {
+    font-size: 28px;
+  }
+
+  .account-card {
+    padding: 21px;
+    border-radius: 17px;
+  }
+
+  .account-details {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .account-danger-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 21px;
+  }
+
+  .account-delete-button {
+    width: 100%;
+  }
+
+  .account-status {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}

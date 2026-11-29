@@ -6,6 +6,7 @@ import Cart from "./components/page/cart/cart"
 import Catalog from "./components/page/catalog/catalog"
 import Header from "./components/page/header/header"
 import Main from "./components/page/main/main"
+import Account from "./components/page/account/account"
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path="/catalog" element={<Catalog />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/" element={<Main />} />
+        <Route path="/account" element={<Account />} />
       </Routes>
     </BrowserRouter>
   )

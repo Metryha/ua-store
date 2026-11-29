@@ -162,7 +162,7 @@ export default function Header() {
       </div>
 
       <div className="button-contanier">
-        <Link to="/login">
+        <Link to="/account">
           {user?.isLogged ? `Добро пожаловать, ${user.name}` : "Авторизоваться"}
         </Link>
       </div>
